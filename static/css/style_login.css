@@ -1,0 +1,259 @@
+/* Variables de color (las mismas de styles.css) */
+:root {
+    --bg-base: #000000;
+    --bg-elevated: #121212;
+    --bg-surface: #1f1f1f;
+    --bg-surface-hover: #2a2a2a;
+    --text-primary: #ffffff;
+    --text-secondary: #b3b3b3;
+    --border-subtle: rgba(255, 255, 255, 0.1);
+    --piratefy-red: #e53131;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==================== BARRA SUPERIOR ==================== */
+.top-navbar {
+    display: flex;
+    align-items: center;
+    height: 64px;
+    padding: 8px 16px;
+    background-color: var(--bg-base);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+}
+
+.brand-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.brand-logo-img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    transition: filter 0.25s ease, transform 0.2s ease;
+}
+
+.brand-text {
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+/* "fy" de Piratefy: blanco normal, rojo neón al pasar el cursor */
+.brand-fy {
+    transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.brand-link:hover .brand-logo-img {
+    transform: scale(1.06);
+    filter: drop-shadow(0 0 8px rgba(229, 49, 49, 0.85));
+}
+
+.brand-link:hover .brand-text {
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+}
+
+.brand-link:hover .brand-fy {
+    color: var(--piratefy-red);
+    text-shadow: 0 0 12px rgba(229, 49, 49, 0.7);
+}
+
+/* ==================== INICIO DE SESIÓN ==================== */
+.signin-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 32px 16px 48px;
+    background:
+        radial-gradient(ellipse 60% 45% at 50% 38%, rgba(229, 49, 49, 0.14), transparent 70%),
+        var(--bg-base);
+}
+
+.signin-card {
+    width: 100%;
+    max-width: 440px;
+    background-color: var(--bg-elevated);
+    border-radius: 8px;
+    padding: 40px 48px;
+    text-align: center;
+    border: 1px solid rgba(229, 49, 49, 0.15);
+    box-shadow: 0 0 40px rgba(229, 49, 49, 0.12);
+}
+
+.signin-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 16px;
+    filter: drop-shadow(0 0 18px rgba(229, 49, 49, 0.45));
+}
+
+.signin-title {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 32px;
+}
+
+.signin-field {
+    text-align: left;
+    margin-bottom: 16px;
+}
+
+.signin-field label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.signin-field input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--text-primary);
+    background-color: var(--bg-elevated);
+    border: 1px solid #727272;
+    border-radius: 4px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.signin-field input::placeholder {
+    color: var(--text-secondary);
+}
+
+.signin-field input:hover {
+    border-color: var(--text-primary);
+}
+
+.signin-field input:focus {
+    outline: none;
+    border-color: var(--piratefy-red);
+    box-shadow: 0 2px 14px rgba(229, 49, 49, 0.25);
+}
+
+/* Evita que el autocompletado del navegador ponga el campo en blanco */
+.signin-field input:-webkit-autofill,
+.signin-field input:-webkit-autofill:hover,
+.signin-field input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--text-primary);
+    caret-color: var(--text-primary);
+    -webkit-box-shadow: 0 0 0 1000px var(--bg-elevated) inset;
+    transition: background-color 9999s ease-in-out 0s;
+}
+
+.signin-btn {
+    width: 100%;
+    height: 48px;
+    margin-top: 16px;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    background-color: var(--piratefy-red);
+    border: none;
+    border-radius: 500px;
+    cursor: pointer;
+    box-shadow: 0 2px 14px rgba(229, 49, 49, 0.25);
+    transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.signin-btn:hover {
+    transform: scale(1.04);
+    filter: brightness(1.1);
+    box-shadow: 0 0 24px rgba(229, 49, 49, 0.55);
+}
+
+.signin-btn:active {
+    transform: scale(0.98);
+}
+
+.signin-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+}
+
+.signin-btn:focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 3px;
+}
+
+.signin-divider {
+    height: 1px;
+    background-color: var(--border-subtle);
+    margin: 32px 0 24px;
+}
+
+.signin-footer {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.signin-footer a {
+    display: inline-block;
+    margin-top: 4px;
+    color: var(--text-primary);
+    font-weight: 700;
+    text-decoration: underline;
+    transition: color 0.2s ease;
+}
+
+.signin-footer a:hover .brand-fy {
+    color: var(--piratefy-red);
+    text-shadow: 0 0 12px rgba(229, 49, 49, 0.7);
+}
+
+/* "fy" del título siempre en rojo neón (igual que el título de search.html) */
+.signin-title .brand-fy {
+    color: var(--piratefy-red);
+    text-shadow: 0 0 24px rgba(229, 49, 49, 0.55);
+}
+
+
+@media (max-width: 480px) {
+    .signin-container {
+        padding: 0;
+        background: var(--bg-elevated);
+    }
+
+    .signin-card {
+        padding: 32px 24px;
+        border-radius: 0;
+    }
+
+    .signin-title {
+        font-size: 1.6rem;
+    }
+}
