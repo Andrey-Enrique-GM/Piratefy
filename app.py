@@ -69,11 +69,12 @@ def crear_app():
     def buscador():
         return render_template("search.html")
     
+    
     @app.route("/login")
     def signin():
         if current_user.is_authenticated:
-            return redirect(url_for("buscar"))
-        return render_template("login.html")
+            return redirect(url_for("buscador"))
+        return render_template("signin.html")
 
     @app.route("/api/login", methods=["POST"])
     def api_login():
@@ -104,7 +105,7 @@ def crear_app():
     @app.route("/signup")
     def signup():
         if current_user.is_authenticated:
-            return redirect(url_for("buscar"))
+            return redirect(url_for("buscador"))
         return render_template("signup.html")
 
     @app.route("/api/signup", methods=["POST"])
