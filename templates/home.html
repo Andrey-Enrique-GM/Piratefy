@@ -16,10 +16,10 @@
             </a>
         </div>
         <a class="barra-marca" href="{{ url_for('login') }}">Piratefy</a>
-        <form action="{{ url_for('entrar') }}" method="post">
+        <form action="{{ url_for('signup') }}" method="get">
             <button type="submit">Registrarse</button>
         </form>
-        <form action="{{ url_for('entrar') }}" method="post">
+        <form action="{{ url_for('signin') }}" method="get">
             <button type="submit">Iniciar sesión</button>
         </form>
     </header>

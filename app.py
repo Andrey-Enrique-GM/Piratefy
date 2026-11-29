@@ -3,6 +3,7 @@ from flask import Flask, render_template, redirect, url_for, session, jsonify, r
 from flask_login import LoginManager, login_user, logout_user, login_required, current_user
 from persistence import get_db_connection
 from entities.usuario import Usuario
+from werkzeug.security import generate_password_hash
 
 from entities.busqueda import Busqueda
 
@@ -100,6 +101,54 @@ def crear_app():
                 "success": False,
                 "message": "Los datos de acceso ingresados no son correctos."
             }), 401
+    @app.route("/signup")
+    def signup():
+        if current_user.is_authenticated:
+            return redirect(url_for("buscar"))
+        return render_template("signup.html")
+
+    @app.route("/api/signup", methods=["POST"])
+    def api_signup():
+        data = request.get_json(silent=True) or {}
+
+        nombre = (data.get("nombre") or "").strip()
+        email = (data.get("email") or "").strip()
+        password = data.get("password") or ""
+
+        if not nombre or not email or not password:
+            return jsonify({
+                "success": False,
+                "message": "Debe completar todos los campos."
+            }), 400
+
+        if len(password) < 6:
+            return jsonify({
+                "success": False,
+                "message": "La contraseña debe tener al menos 6 caracteres."
+            }), 400
+
+        conn = get_db_connection()
+        try:
+            with conn.cursor() as cursor:
+                cursor.execute("SELECT id FROM usuarios WHERE email = %s", (email,))
+                if cursor.fetchone():
+                    return jsonify({
+                        "success": False,
+                        "message": "Ese correo ya está registrado."
+                    }), 409
+
+                cursor.execute(
+                    "INSERT INTO usuarios (nombre, email, password) VALUES (%s, %s, %s)",
+                    (nombre, email, generate_password_hash(password))
+                )
+            conn.commit()
+        finally:
+            conn.close()
+
+        return jsonify({
+            "success": True,
+            "message": "Cuenta creada correctamente."
+        }), 201
 
     @app.route("/logout")
     @login_required
