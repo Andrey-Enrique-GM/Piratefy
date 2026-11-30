@@ -6,7 +6,8 @@ VALUES
     ('Luis Miguel'),
     ('Juan Gabriel'),
     ('Ado'),
-    ('Michael Jackson');
+    ('Michael Jackson'),
+    ('B-Komachi');
 
 INSERT IGNORE INTO albumes (nombre, artista_id, portada_url)
 VALUES
@@ -14,7 +15,8 @@ VALUES
     ('Romance', 2, '/static/covers/romance.webp'),
     ('Recuerdos, Vol. II', 3, '/static/covers/recuerdos2.webp'),
     ("Ado's Best Adobum", 4, '/static/covers/ados-best-adobum.webp'),
-    ('Thriller', 5, '/static/covers/thriller.webp');
+    ('Thriller', 5, '/static/covers/thriller.webp'),
+    ('POP IN 2', 6, '/static/covers/pop-in-2.webp');
 
 INSERT IGNORE INTO canciones (nombre, archivo_audio, artista_id, album_id)
 VALUES
@@ -31,4 +33,8 @@ VALUES
     ('La Gata Bajo la Lluvia', '/static/audio/la-gata-bajo-la-lluvia.mp3', 4, 4),
     ('Thriller', '/static/audio/thriller.mp3', 5, 5),
     ('Billie Jean', '/static/audio/billie-jean.mp3', 5, 5),
-    ('Beat It', '/static/audio/beat-it.mp3', 5, 5);
+    ('Beat It', '/static/audio/beat-it.mp3', 5, 5),
+    ('POP IN 2', '/static/audio/pop-in-2.mp3', 6, 6),
+    ('SIGN IS B', '/static/audio/sign-is-b.mp3', 6, 6),
+    ('STAR☆T☆RAIN', '/static/audio/star-t-rain.mp3', 6, 6),
+    ('REVENGE OF B', '/static/audio/revenge-of-b.mp3', 6, 6);
