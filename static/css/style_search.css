@@ -71,6 +71,13 @@
     text-shadow: 0 0 24px rgba(229, 49, 49, 0.55);
 }
 
+.song-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
 /* ==================== BUSCADOR ==================== */
 .buscar-form {
     width: min(584px, 100%);

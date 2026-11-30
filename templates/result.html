@@ -50,7 +50,17 @@
                         <tr class="track-row">
                             <td class="col-index">{{ loop.index }}</td>
                             <td class="col-title"><span class="song-title">{{ artista.nombre }}</span></td>
-                            <td class="col-album">{{ artista.total_canciones }}</td>
+                            <td class="col-album">
+                                {% if artista.canciones %}
+                                <ul class="song-list">
+                                    {% for c in artista.canciones.split('||') %}
+                                    <li>{{ c }}</li>
+                                    {% endfor %}
+                                </ul>
+                                {% else %}
+                                Sin canciones
+                                {% endif %}
+                            </td>
                         </tr>
                         {% endfor %}
                     </tbody>
