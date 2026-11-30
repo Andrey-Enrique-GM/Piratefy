@@ -211,14 +211,15 @@ def crear_app():
             resultados = Busqueda.by_artist(texto)
         else:
             resultados = Busqueda.by_name(texto)
-
-        return render_template("result.html", tipo=tipo, texto=texto, resultados=resultados)
+        
+        plantilla = "result.html" if tipo in ("artista", "top") else "player.html"
+        return render_template(plantilla, tipo=tipo, texto=texto, resultados=resultados)
 
     @app.route("/random")
     def random_song():
         cancion = Busqueda.random_song()
         resultados = [cancion] if cancion else []
-        return render_template("result.html", tipo="aleatorio", texto="", resultados=resultados)
+        return render_template("player.html", tipo="aleatorio", texto="", resultados=resultados)
 
     return app
 
