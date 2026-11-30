@@ -42,9 +42,8 @@ def crear_app():
         return redirect(url_for("home"))
 
     @app.route("/inicio")
+    @login_required
     def index():
-        if not session.get("entro"):
-            return redirect(url_for("home"))
 
         conn = get_db_connection()
         try:
@@ -79,7 +78,7 @@ def crear_app():
     @app.route("/login")
     def signin():
         if current_user.is_authenticated:
-            return redirect(url_for("buscador"))
+            return redirect(url_for("index"))
         return render_template("signin.html")
 
     @app.route("/api/login", methods=["POST"])
