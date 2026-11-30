@@ -1,4 +1,5 @@
 import os
+import re
 from flask import Flask, render_template, redirect, url_for, session, jsonify, request
 from flask_login import LoginManager, login_user, logout_user, login_required, current_user
 from persistence import get_db_connection
@@ -7,7 +8,12 @@ from werkzeug.security import generate_password_hash
 
 from entities.busqueda import Busqueda
 
-
+# Límites que coinciden con las columnas de la tabla `usuarios`
+EMAIL_REGEX = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+MAX_NOMBRE = 100
+MAX_EMAIL = 150
+MIN_PASSWORD = 6
+MAX_PASSWORD = 128
 def crear_app():
     app = Flask(__name__)
     app.secret_key = os.getenv("SECRET_KEY", "dev_secret_key")
@@ -110,11 +116,23 @@ def crear_app():
 
     @app.route("/api/signup", methods=["POST"])
     def api_signup():
-        data = request.get_json(silent=True) or {}
+        data = request.get_json(silent=True)
+        if not isinstance(data, dict):
+            data = {}
 
-        nombre = (data.get("nombre") or "").strip()
-        email = (data.get("email") or "").strip()
-        password = data.get("password") or ""
+        nombre = data.get("nombre")
+        email = data.get("email")
+        password = data.get("password")
+
+        # Los tres campos deben venir como texto
+        if not all(isinstance(valor, str) for valor in (nombre, email, password)):
+            return jsonify({
+                "success": False,
+                "message": "Debe completar todos los campos."
+            }), 400
+
+        nombre = nombre.strip()
+        email = email.strip()
 
         if not nombre or not email or not password:
             return jsonify({
@@ -122,29 +140,54 @@ def crear_app():
                 "message": "Debe completar todos los campos."
             }), 400
 
-        if len(password) < 6:
+        if len(nombre) > MAX_NOMBRE:
             return jsonify({
                 "success": False,
-                "message": "La contraseña debe tener al menos 6 caracteres."
+                "message": f"El nombre no puede tener más de {MAX_NOMBRE} caracteres."
             }), 400
 
-        conn = get_db_connection()
+        if len(email) > MAX_EMAIL or not EMAIL_REGEX.match(email):
+            return jsonify({
+                "success": False,
+                "message": "Ingrese un correo electrónico válido."
+            }), 400
+
+        if len(password) < MIN_PASSWORD:
+            return jsonify({
+                "success": False,
+                "message": f"La contraseña debe tener al menos {MIN_PASSWORD} caracteres."
+            }), 400
+
+        if len(password) > MAX_PASSWORD:
+            return jsonify({
+                "success": False,
+                "message": f"La contraseña no puede tener más de {MAX_PASSWORD} caracteres."
+            }), 400
+
         try:
-            with conn.cursor() as cursor:
-                cursor.execute("SELECT id FROM usuarios WHERE email = %s", (email,))
-                if cursor.fetchone():
+            if Usuario.check_email_exists(email):
+                return jsonify({
+                    "success": False,
+                    "message": "Ese correo ya está registrado."
+                }), 409
+
+            # Usuario.save guarda al usuario (con la contraseña hasheada)
+            # y le crea su playlist "Mis Favoritos".
+            if not Usuario.save(nombre, email, password):
+                # Si dos personas se registran a la vez con el mismo correo,
+                # el UNIQUE de la base rechaza a la segunda: lo tratamos como duplicado.
+                if Usuario.check_email_exists(email):
                     return jsonify({
                         "success": False,
                         "message": "Ese correo ya está registrado."
                     }), 409
-
-                cursor.execute(
-                    "INSERT INTO usuarios (nombre, email, password) VALUES (%s, %s, %s)",
-                    (nombre, email, generate_password_hash(password))
-                )
-            conn.commit()
-        finally:
-            conn.close()
+                raise RuntimeError("No se pudo guardar el usuario")
+        except Exception as e:
+            print(f"Error en /api/signup: {e}")
+            return jsonify({
+                "success": False,
+                "message": "No se pudo crear la cuenta. Intenta de nuevo más tarde."
+            }), 500
 
         return jsonify({
             "success": True,
