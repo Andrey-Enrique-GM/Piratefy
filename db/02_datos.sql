@@ -8,7 +8,8 @@ VALUES
     ('Ado'),
     ('Michael Jackson'),
     ('B-Komachi'),
-    ('OxT');
+    ('OxT'),
+    ('Los Vaguens');
 
 INSERT IGNORE INTO albumes (nombre, artista_id, portada_url)
 VALUES
@@ -18,7 +19,8 @@ VALUES
     ("Ado's Best Adobum", 4, '/static/covers/ados-best-adobum.webp'),
     ('Thriller', 5, '/static/covers/thriller.webp'),
     ('POP IN 2', 6, '/static/covers/pop-in-2.webp'),
-    ('Overlord', 7, '/static/covers/overlord.webp');
+    ('Overlord', 7, '/static/covers/overlord.webp'),
+    ('Club De Oro', 8, '/static/covers/club-de-oro.webp');
 
 INSERT IGNORE INTO canciones (nombre, archivo_audio, artista_id, album_id)
 VALUES
@@ -43,4 +45,6 @@ VALUES
     ('GO CRY GO', '/static/audio/go-cry-go.mp3', 7, 7),
     ('CLATTANOIA', '/static/audio/clattanoia.mp3', 7, 7),
     ('Wheeler-Dealer', '/static/audio/wheeler-dealer.mp3', 7, 7),
-    ('Hollow Hunger', '/static/audio/hollow-hunger.mp3', 7, 7);
+    ('Hollow Hunger', '/static/audio/hollow-hunger.mp3', 7, 7),
+    ('California', '/static/audio/california.mp3', 8, 8),
+    ('Lo Que Soy', '/static/audio/lo-que-soy.mp3', 8, 8);
