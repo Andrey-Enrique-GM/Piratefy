@@ -1,0 +1,96 @@
+.browse-btn.active-nav {
+    color: var(--text-primary);
+}
+
+.playlists-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.playlists-header .catalog-title {
+    margin-bottom: 0;
+}
+
+.create-playlist-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 500px;
+    padding: 10px 18px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.create-playlist-btn:hover {
+    background-color: var(--bg-surface-hover);
+    transform: scale(1.03);
+}
+
+.playlists-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.playlist-card {
+    background-color: var(--bg-surface);
+    border-radius: 8px;
+    padding: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.playlist-card:hover {
+    background-color: var(--bg-surface-hover);
+}
+
+.playlist-cover {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+/* Degradado clásico estilo Spotify para "Tus Me Gusta" */
+.liked-cover {
+    background: linear-gradient(135deg, #450af5, #c4efd9);
+    color: var(--text-primary);
+}
+
+.default-playlist-cover {
+    background-color: #282828;
+    color: var(--text-secondary);
+}
+
+.playlist-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.playlist-name {
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.playlist-meta {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}

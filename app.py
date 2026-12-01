@@ -4,9 +4,11 @@ from flask import Flask, render_template, redirect, url_for, session, jsonify, r
 from flask_login import LoginManager, login_user, logout_user, login_required, current_user
 from persistence import get_db_connection
 from entities.usuario import Usuario
+from entities.busqueda import Busqueda
+from entities.playlist import Playlist
 from werkzeug.security import generate_password_hash
 
-from entities.busqueda import Busqueda
+
 
 # Límites que coinciden con las columnas de la tabla `usuarios`
 EMAIL_REGEX = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
@@ -14,6 +16,7 @@ MAX_NOMBRE = 100
 MAX_EMAIL = 150
 MIN_PASSWORD = 6
 MAX_PASSWORD = 128
+
 def crear_app():
     app = Flask(__name__)
     app.secret_key = os.getenv("SECRET_KEY", "dev_secret_key")
@@ -31,15 +34,18 @@ def crear_app():
     def login():
         return render_template("home.html")
 
+
     @app.route("/entrar", methods=["POST"])
     def entrar():
         session["entro"] = True
         return redirect(url_for("index"))
 
+
     @app.route("/salir")
     def salir():
         session.clear()
         return redirect(url_for("home"))
+
 
     @app.route("/inicio")
     @login_required
@@ -69,11 +75,13 @@ def crear_app():
 
         return render_template("index.html", canciones=canciones)
   
+
     @app.route("/login")
     def signin():
         if current_user.is_authenticated:
             return redirect(url_for("index"))
         return render_template("signin.html")
+
 
     @app.route("/api/login", methods=["POST"])
     def api_login():
@@ -101,11 +109,14 @@ def crear_app():
                 "success": False,
                 "message": "Los datos de acceso ingresados no son correctos."
             }), 401
+
+
     @app.route("/signup")
     def signup():
         if current_user.is_authenticated:
             return redirect(url_for("buscador"))
         return render_template("signup.html")
+
 
     @app.route("/api/signup", methods=["POST"])
     def api_signup():
@@ -187,17 +198,19 @@ def crear_app():
             "message": "Cuenta creada correctamente."
         }), 201
 
+
     @app.route("/logout")
     @login_required
     def logout():
         logout_user()
         return redirect(url_for("signin"))
 
-    # --- Ruta de Juan Carlos ---
+
     @app.route("/buscador")
     @login_required
     def buscador():
         return render_template("search.html")
+
 
     @app.route("/buscar")
     @login_required
@@ -215,6 +228,7 @@ def crear_app():
         plantilla = "result.html" if tipo in ("top") else "player.html"
         return render_template(plantilla, tipo=tipo, texto=texto, resultados=resultados)
 
+
     @app.route("/random")
     @login_required
     def random_song():
@@ -222,10 +236,18 @@ def crear_app():
         resultados = [cancion] if cancion else []
         return render_template("player.html", tipo="aleatorio", texto="", resultados=resultados)
 
+
+    @app.route("/playlists")
+    @login_required
+    def playlists():
+        user_playlists = Playlist.get_by_user(current_user.id)
+        return render_template("playlists.html", playlists=user_playlists)
+
+
     return app
 
-
 app = crear_app()
+
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)

@@ -1,5 +1,6 @@
 from dataclasses import dataclass
-from typing import Optional
+from typing import Optional, List
+from persistence import get_db_connection
 
 
 
@@ -25,4 +26,34 @@ class Playlist:
             "nombre": self.nombre,
             "usuario_id": self.usuario_id,
         }
-    
+
+
+    @staticmethod
+    def get_by_user(usuario_id: int) -> List["Playlist"]:
+        conn = get_db_connection()
+        try:
+            with conn.cursor() as cursor:
+                cursor.execute(
+                    "SELECT id, nombre, usuario_id FROM playlists WHERE usuario_id = %s ORDER BY id ASC",
+                    (usuario_id,)
+                )
+                rows = cursor.fetchall()
+
+                # Garantizar que exista la playlist por defecto "Tus Me Gusta"
+                if not any(r["nombre"] == "Tus Me Gusta" for r in rows):
+                    cursor.execute(
+                        "INSERT INTO playlists (nombre, usuario_id) VALUES (%s, %s)",
+                        ("Tus Me Gusta", usuario_id)
+                    )
+                    conn.commit()
+                    cursor.execute(
+                        "SELECT id, nombre, usuario_id FROM playlists WHERE usuario_id = %s ORDER BY id ASC",
+                        (usuario_id,)
+                    )
+                    rows = cursor.fetchall()
+        finally:
+            conn.close()
+
+        playlists = [Playlist.from_row(r) for r in rows]
+        playlists.sort(key=lambda p: 0 if p.nombre == "Tus Me Gusta" else 1)
+        return playlists
