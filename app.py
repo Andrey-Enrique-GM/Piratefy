@@ -216,16 +216,26 @@ def crear_app():
     @login_required
     def buscar():
         texto = request.args.get("q", "").strip()
-        tipo = request.args.get("tipo", "nombre")
+        tipo = request.args.get("tipo")
 
         if tipo == "top":
             resultados = Busqueda.top_artists()
         elif tipo == "artista":
             resultados = Busqueda.by_artist(texto)
-        else:
+        elif tipo == "nombre":
             resultados = Busqueda.by_name(texto)
-        
-        plantilla = "result.html" if tipo in ("top") else "player.html"
+        else:
+            por_artista = list(Busqueda.by_artist(texto) or [])
+            if por_artista:
+                tipo = "artista"
+                ids = {c["id"] for c in por_artista}
+                extra = [c for c in (Busqueda.by_name(texto) or []) if c["id"] not in ids]
+                resultados = por_artista + extra
+            else:
+                tipo = "nombre"
+                resultados = list(Busqueda.by_name(texto) or [])
+
+        plantilla = "result.html" if tipo == "top" else "player.html"
         return render_template(plantilla, tipo=tipo, texto=texto, resultados=resultados)
 
 

@@ -18,9 +18,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const nextBtn = document.getElementById("btn-next");
     const shuffleBtn = document.getElementById("btn-shuffle");
     const repeatBtn = document.getElementById("btn-repeat");
-    const progressEl = document.getElementById("progress");
-    const progressFill = document.getElementById("progress-fill");
-    const progressThumb = document.getElementById("progress-thumb");
     const timeCurrent = document.getElementById("time-current");
     const timeTotal = document.getElementById("time-total");
     const waveEl = document.getElementById("wave");
@@ -43,6 +40,8 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     // Ondas decorativas: alturas fijas (no aleatorias) para que no cambien al recargar
+    let  BARS = 44;
+
     function buildWave() {
         const isDesktop = window.innerWidth >= 900;
         const BARS = isDesktop ? 64 : 44;
@@ -61,9 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function setProgress(pct) {
         const p = Math.min(1, Math.max(0, pct)) * 100;
-        progressFill.style.width = p + "%";
-        progressThumb.style.left = p + "%";
-        const playedBars = Math.round((p / 100) * bars.length);
+        const playedBars = Math.round((p / 100) * BARS);
         bars.forEach((b, i) => b.classList.toggle("played", i < playedBars));
     }
 
@@ -220,7 +217,6 @@ document.addEventListener("DOMContentLoaded", () => {
             audio.currentTime = pct * audio.duration;
         });
     }
-    seekFrom(progressEl);
     seekFrom(waveEl);
 
     // Lista de resultados: clic en una fila la reproduce (o pausa si ya es la actual)
@@ -233,19 +229,21 @@ document.addEventListener("DOMContentLoaded", () => {
         if (thumb) thumb.addEventListener("error", () => { thumb.hidden = true; });
     });
 
+    
+    
+    let waveResizeTimer;
+    window.addEventListener("resize", () => {
+        clearTimeout(waveResizeTimer);
+        waveResizeTimer = setTimeout(() => {
+            buildWave();
+            bars = Array.from(waveEl.children);
+            if (isFinite(audio.duration) && audio.duration > 0) {
+                setProgress(audio.currentTime / audio.duration);
+            }
+        }, 200);
+    });
+
     // ---------- Inicio ----------
     load(0, player.dataset.autoplay === "true");
 });
 
-let waveResizeTimer;
-window.addEventListener("resize", () => {
-    clearTimeout(waveResizeTimer);
-    waveResizeTimer = setTimeout(() => {
-        buildWave();
-        bars = Array.from(waveEl.children);
-        // Repinta el progreso actual sobre la nueva ola
-        if (isFinite(audio.duration) && audio.duration > 0) {
-            setProgress(audio.currentTime / audio.duration);
-        }
-    }, 200);
-});
