@@ -30,8 +30,8 @@ def test_usuario_save_hashes_password(database_connection):
     assert check_password_hash(saved_password, "secreta123")
 
 
-def test_usuario_save_creates_mis_favoritos(database_connection):
-    """Test that save creates the 'Mis Favoritos' playlist for the new user"""
+def test_usuario_save_creates_tus_me_gusta(database_connection):
+    """Test that save creates the 'Tus Me Gusta' playlist for the new user"""
     connection, cursor = database_connection(lastrowid=7)
 
     Usuario.save("Rosa", "rosa@mail.com", "secreta123")
@@ -39,7 +39,7 @@ def test_usuario_save_creates_mis_favoritos(database_connection):
     assert cursor.executed_queries[1] == (
         "INSERT INTO playlists (nombre, usuario_id) VALUES (%s, %s)"
     )
-    assert cursor.executed_params[1] == ("Mis Favoritos", 7)
+    assert cursor.executed_params[1] == ("Tus Me Gusta", 7)
 
 
 def test_usuario_save_error(database_connection):
