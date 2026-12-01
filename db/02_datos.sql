@@ -7,7 +7,8 @@ VALUES
     ('Juan Gabriel'),
     ('Ado'),
     ('Michael Jackson'),
-    ('B-Komachi');
+    ('B-Komachi'),
+    ('OxT');
 
 INSERT IGNORE INTO albumes (nombre, artista_id, portada_url)
 VALUES
@@ -16,7 +17,8 @@ VALUES
     ('Recuerdos, Vol. II', 3, '/static/covers/recuerdos2.webp'),
     ("Ado's Best Adobum", 4, '/static/covers/ados-best-adobum.webp'),
     ('Thriller', 5, '/static/covers/thriller.webp'),
-    ('POP IN 2', 6, '/static/covers/pop-in-2.webp');
+    ('POP IN 2', 6, '/static/covers/pop-in-2.webp'),
+    ('Overlord', 7, '/static/covers/overlord.webp');
 
 INSERT IGNORE INTO canciones (nombre, archivo_audio, artista_id, album_id)
 VALUES
@@ -37,4 +39,8 @@ VALUES
     ('POP IN 2', '/static/audio/pop-in-2.mp3', 6, 6),
     ('SIGN IS B', '/static/audio/sign-is-b.mp3', 6, 6),
     ('STAR☆T☆RAIN', '/static/audio/star-t-rain.mp3', 6, 6),
-    ('REVENGE OF B', '/static/audio/revenge-of-b.mp3', 6, 6);
+    ('REVENGE OF B', '/static/audio/revenge-of-b.mp3', 6, 6),
+    ('GO CRY GO', '/static/audio/go-cry-go.mp3', 7, 7),
+    ('CLATTANOIA', '/static/audio/clattanoia.mp3', 7, 7),
+    ('Wheeler-Dealer', '/static/audio/wheeler-dealer.mp3', 7, 7),
+    ('Hollow Hunger', '/static/audio/hollow-hunger.mp3', 7, 7);
