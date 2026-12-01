@@ -33,8 +33,8 @@ def test_save_guarda_password_hasheada(email_prueba):
     assert check_password_hash(row["password"], "secreta123")
 
 
-def test_save_crea_mis_favoritos(email_prueba):
-    """Al registrarse, el usuario recibe su playlist 'Mis Favoritos'"""
+def test_save_crea_tus_me_gusta(email_prueba):
+    """Al registrarse, el usuario recibe su playlist 'Tus Me Gusta'"""
     Usuario.save("Rosa", email_prueba, "secreta123")
 
     row = consultar_uno(
@@ -43,7 +43,7 @@ def test_save_crea_mis_favoritos(email_prueba):
            WHERE u.email = %s""",
         (email_prueba,),
     )
-    assert row["nombre"] == "Mis Favoritos"
+    assert row["nombre"] == "Tus Me Gusta"
 
 
 def test_save_rechaza_email_repetido(email_prueba):

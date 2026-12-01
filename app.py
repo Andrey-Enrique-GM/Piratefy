@@ -176,7 +176,7 @@ def crear_app():
                 }), 409
 
             # Usuario.save guarda al usuario (con la contraseña hasheada)
-            # y le crea su playlist "Mis Favoritos".
+            # y le crea su playlist "Tus Me Gusta".
             if not Usuario.save(nombre, email, password):
                 # Si dos personas se registran a la vez con el mismo correo,
                 # el UNIQUE de la base rechaza a la segunda: lo tratamos como duplicado.
