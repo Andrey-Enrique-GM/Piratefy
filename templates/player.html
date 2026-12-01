@@ -23,6 +23,7 @@
     </header>
 
     {% if tipo == 'aleatorio' %}{% set titulo = 'Canción aleatoria' %}
+    {% elif tipo == 'artista' %}{% set titulo = 'Artista: “' ~ texto ~ '”' %}
     {% else %}{% set titulo = 'Canciones: “' ~ texto ~ '”' %}{% endif %}
 
     {% if not resultados %}
@@ -30,7 +31,7 @@
         <div class="catalog-card">
             <h1 class="catalog-title">{{ titulo }}</h1>
             <p class="empty-message">
-                {% if tipo == 'nombre' and not texto %}Escribe algo para buscar.
+                {% if tipo in ('nombre', 'artista') and not texto %}Escribe algo para buscar.
                 {% else %}No se encontraron resultados.{% endif %}
             </p>
         </div>
@@ -41,7 +42,7 @@
         <p class="result-label">{{ titulo }}</p>
 
         <!-- Reproductor -->
-        <section class="player" data-autoplay="{{ 'true' if tipo == 'aleatorio' else 'false' }}">
+        <section class="player" data-autoplay="{{ 'true' if tipo in ('aleatorio', 'artista') else 'false' }}">
             <div class="cover">
                 <div class="cover-placeholder" aria-hidden="true">♪</div>
                 <img id="cover-img" alt="Portada del álbum" hidden>

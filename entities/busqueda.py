@@ -34,15 +34,15 @@ class Busqueda:
         try:
             with conexion.cursor() as cursor:
                 cursor.execute("""
-                    SELECT a.id, a.nombre,
-                        COUNT(c.id) AS total_canciones,
-                        GROUP_CONCAT(c.nombre ORDER BY c.nombre SEPARATOR '||') AS canciones
-                    FROM artistas a
-                    LEFT JOIN canciones c ON a.id = c.artista_id
+                    SELECT c.id, 
+                        c.nombre,
+                        c.archivo_audio, 
+                        a.nombre AS artista, al.portada_url
+                    FROM canciones c
+                    INNER JOIN artistas a ON c.artista_id = a.id
+                    LEFT JOIN albumes al ON c.album_id = al.id
                     WHERE a.nombre LIKE %s
-                    GROUP BY a.id, a.nombre
-                    ORDER BY total_canciones DESC
-                    LIMIT 10
+                    ORDER BY a.nombre ASC, c.id ASC
                     """, (f"%{texto}%",)
                 )
                 return cursor.fetchall()
