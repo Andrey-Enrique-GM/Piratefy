@@ -8,7 +8,7 @@ from persistence.db import get_db_connection
 @pytest.fixture
 def email_prueba():
     """Genera un correo único para la prueba y, al terminar, borra al usuario de la base.
-    Su playlist 'Mis Favoritos' se borra sola por el ON DELETE CASCADE."""
+    Su playlist 'Tus Me Gusta' se borra sola por el ON DELETE CASCADE."""
     email = f"prueba_{uuid.uuid4().hex[:8]}@piratefy.test"
     yield email
 
