@@ -1,0 +1,564 @@
+.result-page {
+    background:
+        radial-gradient(ellipse 60% 40% at 50% 28%, rgba(229, 49, 49, 0.14), transparent 70%),
+        var(--bg-base);
+}
+
+.result-page .top-navbar {
+    background-color: transparent;
+}
+
+.result-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    padding: 8px 20px 56px;
+}
+
+.result-label {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+/* Enlace "Nueva búsqueda" (misma regla que en la pantalla del buscador) */
+.top-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 500px;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.top-link:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-surface);
+}
+
+/* ==================== TARJETA DEL REPRODUCTOR ==================== */
+.player {
+    width: min(400px, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Portada grande con esquinas redondeadas */
+.cover {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 28px;
+    overflow: hidden;
+    background: linear-gradient(145deg, #2a2a2a, #121212);
+    border: 3px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6), 0 0 44px rgba(229, 49, 49, 0.22);
+}
+
+.cover img,
+.cover-placeholder {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.cover img {
+    object-fit: cover;
+}
+
+.cover-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    color: var(--text-secondary);
+}
+
+/* Título, artista y corazón */
+.track-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.track-text {
+    min-width: 0;
+}
+
+.track-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.track-artist {
+    margin-top: 2px;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+}
+
+.icon-btn:hover {
+    color: var(--text-primary);
+    transform: scale(1.08);
+}
+
+.icon-btn:focus-visible,
+.play-main:focus-visible,
+.queue-item:focus-visible {
+    outline: 2px solid var(--piratefy-red);
+    outline-offset: 2px;
+}
+
+.like-btn.is-liked {
+    color: var(--piratefy-red);
+}
+
+/* ==================== PROGRESO ==================== */
+.progress {
+    position: relative;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.progress::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 4px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.progress-fill {
+    position: absolute;
+    left: 0;
+    height: 4px;
+    width: 0;
+    border-radius: 4px;
+    background: var(--text-primary);
+    transition: background-color 0.2s ease;
+}
+
+.progress-thumb {
+    position: absolute;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--text-primary);
+    transform: translateX(-50%);
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.progress:hover .progress-fill,
+.progress:hover .progress-thumb {
+    background: var(--piratefy-red);
+}
+
+.progress:hover .progress-thumb {
+    transform: translateX(-50%) scale(1.2);
+}
+
+.times {
+    display: flex;
+    justify-content: space-between;
+    margin-top: -8px;
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ==================== CONTROLES ==================== */
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4px;
+}
+
+.controls .icon-btn.is-on {
+    color: var(--piratefy-red);
+}
+
+/* Punto bajo el botón activo (aleatorio / repetir) */
+.controls .icon-btn.is-on::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    margin-left: -2px;
+    border-radius: 50%;
+    background: var(--piratefy-red);
+}
+
+/* Botón de reproducir: círculo grande */
+.play-main {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: none;
+    background: var(--text-primary);
+    color: var(--bg-base);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.play-main:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 22px rgba(229, 49, 49, 0.55);
+}
+
+.play-main:active {
+    transform: scale(0.97);
+}
+
+.play-main .icon-pause {
+    display: none;
+}
+
+.player.is-playing .play-main .icon-play {
+    display: none;
+}
+
+.player.is-playing .play-main .icon-pause {
+    display: block;
+}
+
+/* Insignia "1" del modo repetir una canción */
+.repeat-one {
+    display: none;
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    font-size: 0.62rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.repeat-btn.is-one .repeat-one {
+    display: block;
+}
+
+/* Con una sola canción no hay anterior/siguiente/aleatorio */
+.player.solo #btn-prev,
+.player.solo #btn-next,
+.player.solo #btn-shuffle {
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+/* ==================== ONDAS ==================== */
+.wave {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3px;
+    height: 56px;
+    cursor: pointer;
+}
+
+.wave span {
+    flex: 1;
+    max-width: 5px;
+    min-width: 2px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.28);
+    transition: background-color 0.15s ease;
+}
+
+.wave span.played {
+    background: var(--piratefy-red);
+}
+
+.player-status {
+    min-height: 1.2em;
+    margin-top: -6px;
+    text-align: center;
+    color: var(--piratefy-red);
+    font-size: 0.85rem;
+}
+
+/* ==================== LISTA DE RESULTADOS ==================== */
+.queue {
+    width: min(400px, 100%);
+}
+
+.queue-title {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    font-weight: 500;
+}
+
+.queue-list {
+    list-style: none;
+}
+
+.queue-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.queue-item:hover {
+    background-color: var(--row-hover);
+}
+
+.queue-num {
+    width: 20px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.thumb {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--bg-surface-hover);
+}
+
+.thumb-ph,
+.thumb img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.thumb-ph {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+}
+
+.thumb img {
+    object-fit: cover;
+}
+
+.queue-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.queue-song {
+    font-size: 0.96rem;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color 0.15s ease;
+}
+
+.queue-artist {
+    color: var(--text-secondary);
+    font-size: 0.84rem;
+}
+
+.queue-item.is-active .queue-song,
+.queue-item.is-active .queue-num {
+    color: var(--piratefy-red);
+}
+
+/* ==================== MÓVIL / MOVIMIENTO ==================== */
+@media (max-width: 480px) {
+    .result-main {
+        padding: 4px 16px 40px;
+    }
+
+    .cover {
+        border-radius: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .result-page * {
+        transition: none !important;
+    }
+}
+
+/* ==================== LAYOUT PC / RESPONSIVE ==================== */
+.result-page {
+    --player-w: min(760px, 100%);
+    --cover-size: clamp(180px, 30vh, 280px);
+}
+
+.result-main {
+    gap: 20px;
+    padding: 8px 24px 48px;
+    align-items: center;
+}
+
+.player,
+.queue {
+    width: var(--player-w);
+}
+
+/* En PC: portada a la izquierda, resto a la derecha */
+.player {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 24px;
+}
+
+.cover {
+    width: var(--cover-size);
+    height: var(--cover-size);
+    flex-shrink: 0;
+    aspect-ratio: 1;
+    border-radius: 20px;
+}
+
+/* Columna derecha del reproductor */
+.player-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+}
+
+.track-title {
+    font-size: 1.5rem;
+}
+
+.track-artist {
+    font-size: 0.95rem;
+}
+
+.play-main {
+    width: 60px;
+    height: 60px;
+}
+
+.wave {
+    height: 48px;
+}
+
+/* Lista de resultados más ancha y con scroll en PC */
+.queue {
+    max-width: var(--player-w);
+}
+
+.queue-list {
+    max-height: 340px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.queue-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.queue-list::-webkit-scrollbar-thumb {
+    background: var(--bg-surface-hover, rgba(255,255,255,0.15));
+    border-radius: 3px;
+}
+
+/* ==================== RESPONSIVE: móvil/tablet ==================== */
+@media (max-width: 899px) {
+    .result-page {
+        --player-w: min(400px, 100%);
+        --cover-size: auto;
+    }
+
+    .player {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .cover {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+    }
+
+    .player-info {
+        display: contents; /* restaura el flujo vertical original del móvil */
+    }
+
+    .track-title {
+        font-size: 1.15rem;
+    }
+
+    .play-main {
+        width: 52px;
+        height: 52px;
+    }
+
+    .wave {
+        height: 40px;
+    }
+
+    .queue-list {
+        max-height: none;
+        overflow: visible;
+    }
+
+    .result-main {
+        padding: 4px 16px 40px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .result-page * {
+        transition: none !important;
+    }
+}

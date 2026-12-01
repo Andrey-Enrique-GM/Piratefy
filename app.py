@@ -42,9 +42,8 @@ def crear_app():
         return redirect(url_for("home"))
 
     @app.route("/inicio")
+    @login_required
     def index():
-        if not session.get("entro"):
-            return redirect(url_for("home"))
 
         conn = get_db_connection()
         try:
@@ -69,17 +68,11 @@ def crear_app():
             conn.close()
 
         return render_template("index.html", canciones=canciones)
-
-    
-    @app.route("/buscador")
-    def buscador():
-        return render_template("search.html")
-    
-    
+  
     @app.route("/login")
     def signin():
         if current_user.is_authenticated:
-            return redirect(url_for("buscador"))
+            return redirect(url_for("index"))
         return render_template("signin.html")
 
     @app.route("/api/login", methods=["POST"])
@@ -201,7 +194,13 @@ def crear_app():
         return redirect(url_for("signin"))
 
     # --- Ruta de Juan Carlos ---
+    @app.route("/buscador")
+    @login_required
+    def buscador():
+        return render_template("search.html")
+
     @app.route("/buscar")
+    @login_required
     def buscar():
         texto = request.args.get("q", "").strip()
         tipo = request.args.get("tipo", "nombre")
@@ -212,14 +211,16 @@ def crear_app():
             resultados = Busqueda.by_artist(texto)
         else:
             resultados = Busqueda.by_name(texto)
-
-        return render_template("result.html", tipo=tipo, texto=texto, resultados=resultados)
+        
+        plantilla = "result.html" if tipo in ("top") else "player.html"
+        return render_template(plantilla, tipo=tipo, texto=texto, resultados=resultados)
 
     @app.route("/random")
+    @login_required
     def random_song():
         cancion = Busqueda.random_song()
         resultados = [cancion] if cancion else []
-        return render_template("result.html", tipo="aleatorio", texto="", resultados=resultados)
+        return render_template("player.html", tipo="aleatorio", texto="", resultados=resultados)
 
     return app
 

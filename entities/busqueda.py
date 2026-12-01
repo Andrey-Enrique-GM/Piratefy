@@ -10,7 +10,10 @@ class Busqueda:
         try:
             with conexion.cursor() as cursor:
                 cursor.execute("""
-                    SELECT c.id, c.nombre, c.archivo_audio, a.nombre AS artista, al.portada_url
+                    SELECT c.id, 
+                        c.nombre, 
+                        c.archivo_audio, 
+                        a.nombre AS artista, al.portada_url
                     FROM canciones c
                     INNER JOIN  artistas a ON c.artista_id = a.id
                     LEFT JOIN albumes al ON c.album_id = al.id
@@ -31,14 +34,17 @@ class Busqueda:
         try:
             with conexion.cursor() as cursor:
                 cursor.execute("""
-                    SELECT a.id, a.nombre, COUNT(c.id) AS total_cancines 
-                    FROM artistas a
-                    LEFT JOIN canciones c ON a.id = c.artista_id
+                    SELECT c.id, 
+                        c.nombre,
+                        c.archivo_audio, 
+                        a.nombre AS artista, al.portada_url
+                    FROM canciones c
+                    INNER JOIN artistas a ON c.artista_id = a.id
+                    LEFT JOIN albumes al ON c.album_id = al.id
                     WHERE a.nombre LIKE %s
-                    GROUP BY a.id, a.nombre
-                    ORDER BY total_cancines DESC
-                    LIMIT 10
-                """, (f"%{texto}%",))
+                    ORDER BY a.nombre ASC, c.id ASC
+                    """, (f"%{texto}%",)
+                )
                 return cursor.fetchall()
         except Exception:
             return []
@@ -53,13 +59,16 @@ class Busqueda:
         try:
             with conexion.cursor() as cursor:
                 cursor.execute("""
-                    SELECT a.id, a.nombre, COUNT(c.id) AS total_canciones
+                    SELECT a.id, 
+                        a.nombre, COUNT(c.id) AS total_canciones,
+                        GROUP_CONCAT(c.nombre ORDER BY c.nombre SEPARATOR '||') AS canciones
                     FROM artistas a
                     LEFT JOIN canciones c ON a.id = c.artista_id
                     GROUP BY a.id, a.nombre
                     ORDER BY total_canciones DESC, a.nombre ASC
                     LIMIT %s
-                """, (limite,))
+                    """, (limite,)
+                )
                 return cursor.fetchall()
         except Exception:
             return []
@@ -72,13 +81,17 @@ class Busqueda:
         try:
             with conexion.cursor() as cursor:
                 cursor.execute("""
-                    SELECT c.id, c.nombre, c.archivo_audio, a.nombre AS artista, al.portada_url
+                    SELECT c.id, 
+                        c.nombre, 
+                        c.archivo_audio, 
+                        a.nombre AS artista, al.portada_url
                     FROM canciones c
                     INNER JOIN artistas a ON c.artista_id = a.id
                     LEFT JOIN albumes al ON c.album_id = al.id
                     ORDER BY RAND()
                     LIMIT 1
-                """)
+                    """
+                )
                 return cursor.fetchone()
         except Exception:
             return None
