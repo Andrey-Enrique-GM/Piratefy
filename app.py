@@ -31,7 +31,7 @@ def crear_app():
 
     
     @app.route("/")
-    def login():
+    def home():
         return render_template("home.html")
 
 
@@ -39,12 +39,6 @@ def crear_app():
     def entrar():
         session["entro"] = True
         return redirect(url_for("index"))
-
-
-    @app.route("/salir")
-    def salir():
-        session.clear()
-        return redirect(url_for("home"))
 
 
     @app.route("/inicio")
@@ -199,11 +193,12 @@ def crear_app():
         }), 201
 
 
-    @app.route("/logout")
-    @login_required
+    @app.route("/logout", methods=["POST"])
     def logout():
+        # Cierra la sesión de Flask-Login y limpia cualquier dato de sesión
         logout_user()
-        return redirect(url_for("signin"))
+        session.clear()
+        return redirect(url_for("home"))
 
 
     @app.route("/buscador")
