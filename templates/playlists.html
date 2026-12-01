@@ -91,5 +91,29 @@
             </div>
         </div>
     </main>
+
+    <!-- Modal para crear nueva playlist -->
+    <div class="modal-overlay" id="modalCrearPlaylist">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2>Nueva playlist</h2>
+                <button type="button" class="modal-close" id="btnCerrarModal" aria-label="Cerrar">&times;</button>
+            </div>
+            <form id="formCrearPlaylist">
+                <div class="modal-body">
+                    <label for="inputNombrePlaylist">Nombre de la playlist</label>
+                    <input type="text" id="inputNombrePlaylist" name="nombre" maxlength="100" placeholder="Ej. Mix para programar" required autocomplete="off">
+                    <p class="modal-error" id="errorCrearPlaylist"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" id="btnCancelarModal">Cancelar</button>
+                    <button type="submit" class="btn-submit" id="btnGuardarPlaylist">Crear</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/playlists.js') }}"></script>
+
 </body>
 </html>

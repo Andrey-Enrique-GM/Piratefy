@@ -94,3 +94,130 @@
     color: var(--text-secondary);
     font-size: 0.85rem;
 }
+
+
+
+/* ==================== MODAL CREAR PLAYLIST ==================== */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.75);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.modal-overlay.is-open {
+    display: flex;
+}
+
+.modal-box {
+    background-color: #242424;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 420px;
+    padding: 24px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+    border: 1px solid var(--border-subtle);
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.modal-close {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.modal-close:hover {
+    color: var(--text-primary);
+}
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.modal-body label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.modal-body input {
+    background-color: #121212;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 12px 14px;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.modal-body input:focus {
+    border-color: var(--text-primary);
+}
+
+.modal-error {
+    color: var(--piratefy-red);
+    font-size: 0.85rem;
+    min-height: 18px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.btn-cancel {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.btn-cancel:hover {
+    color: var(--text-primary);
+}
+
+.btn-submit {
+    background-color: var(--piratefy-red);
+    color: var(--text-primary);
+    border: none;
+    border-radius: 500px;
+    padding: 10px 24px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.btn-submit:hover {
+    transform: scale(1.04);
+    filter: brightness(1.1);
+}

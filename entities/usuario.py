@@ -39,7 +39,7 @@ class Usuario(UserMixin):
             usuario_id = cursor.lastrowid
 
             sql = "INSERT INTO playlists (nombre, usuario_id) VALUES (%s, %s)"
-            cursor.execute(sql, ("Mis Favoritos", usuario_id))
+            cursor.execute(sql, ("Tus Me Gusta", usuario_id))
 
             connection.commit()
             cursor.close()

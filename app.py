@@ -244,6 +244,43 @@ def crear_app():
         return render_template("playlists.html", playlists=user_playlists)
 
 
+    @app.route("/api/playlists", methods=["POST"])
+    @login_required
+    def api_crear_playlist():
+        data = request.get_json(silent=True) or {}
+        nombre = (data.get("nombre") or "").strip()
+
+        if not nombre:
+            return jsonify({
+                "success": False,
+                "message": "El nombre de la playlist es obligatorio."
+            }), 400
+
+        if len(nombre) > 100:
+            return jsonify({
+                "success": False,
+                "message": "El nombre no puede superar los 100 caracteres."
+            }), 400
+
+        if nombre.lower() == "tus me gusta":
+            return jsonify({
+                "success": False,
+                "message": "Ya existe una playlist llamada 'Tus Me Gusta'."
+            }), 400
+
+        nueva = Playlist.create(nombre, current_user.id)
+        if not nueva:
+            return jsonify({
+                "success": False,
+                "message": "No se pudo crear la playlist."
+            }), 500
+
+        return jsonify({
+            "success": True,
+            "playlist": nueva.to_dict()
+        }), 201
+
+
     return app
 
 app = crear_app()

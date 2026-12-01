@@ -57,3 +57,22 @@ class Playlist:
         playlists = [Playlist.from_row(r) for r in rows]
         playlists.sort(key=lambda p: 0 if p.nombre == "Tus Me Gusta" else 1)
         return playlists
+
+
+    @staticmethod
+    def create(nombre: str, usuario_id: int) -> Optional["Playlist"]:
+        conn = get_db_connection()
+        try:
+            with conn.cursor() as cursor:
+                cursor.execute(
+                    "INSERT INTO playlists (nombre, usuario_id) VALUES (%s, %s)",
+                    (nombre, usuario_id)
+                )
+                playlist_id = cursor.lastrowid
+                conn.commit()
+                return Playlist(id=playlist_id, nombre=nombre, usuario_id=usuario_id)
+        except Exception as e:
+            print(f"Error al crear playlist: {e}")
+            return None
+        finally:
+            conn.close()
