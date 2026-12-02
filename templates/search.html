@@ -28,7 +28,7 @@
                 <h1 class="hero-title">Pirate<span>fy</span></h1>
             </div>
 
-            <form class="buscar-form" action="/buscar" method="get" role="search">
+            <form class="buscar-form" action="{{url_for('buscar')}}" method="get" role="search">
                 <div class="search-bar">
                     <span class="search-icon">
                         <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
@@ -62,18 +62,13 @@
                     </button>
                 </div>
 
-                <fieldset class="search-type">
-                    <legend class="sr-only">Buscar por</legend>
-                    <label class="tipo"><input type="radio" name="tipo" value="nombre" checked><span>Canciones</span></label>
-                    <label class="tipo"><input type="radio" name="tipo" value="artista"><span>Artistas</span></label>
-                    <label class="tipo"><input type="radio" name="tipo" value="top"><span>Top artistas</span></label>
-                </fieldset>
-
-                <div>
+                <div class = "buscar-actions">
                     <button type="submit" class="btn-buscar">Buscar</button>
                     <button type="submit" class="btn-buscar" formaction="{{url_for('random_song')}}" formnovalidate>Aleatorio</button>
+
                 </div>
             </form>
+            <a href="{{url_for('buscar', tipo='top')}}" class="top-artistas-link">Ver artistas populares</a>
         </main>
 
         <footer class="footer">
