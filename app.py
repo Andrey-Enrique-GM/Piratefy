@@ -31,7 +31,7 @@ def crear_app():
 
     
     @app.route("/")
-    def login():
+    def home():
         return render_template("home.html")
 
 
@@ -39,12 +39,6 @@ def crear_app():
     def entrar():
         session["entro"] = True
         return redirect(url_for("index"))
-
-
-    @app.route("/salir")
-    def salir():
-        session.clear()
-        return redirect(url_for("home"))
 
 
     @app.route("/inicio")
@@ -199,10 +193,11 @@ def crear_app():
         }), 201
 
 
-    @app.route("/logout")
+    @app.route("/logout", methods=["GET", "POST"])
     @login_required
     def logout():
         logout_user()
+        session.clear()
         return redirect(url_for("signin"))
 
 
