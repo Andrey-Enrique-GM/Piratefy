@@ -193,12 +193,12 @@ def crear_app():
         }), 201
 
 
-    @app.route("/logout", methods=["POST"])
+    @app.route("/logout", methods=["GET", "POST"])
+    @login_required
     def logout():
-        # Cierra la sesión de Flask-Login y limpia cualquier dato de sesión
         logout_user()
         session.clear()
-        return redirect(url_for("home"))
+        return redirect(url_for("signin"))
 
 
     @app.route("/buscador")
