@@ -45,6 +45,9 @@
         <div class="nav-right">
             <span class="username">{{ current_user.nombre if current_user.is_authenticated else 'Invitado' }}</span>
             <img src="{{ url_for('static', filename='images/users/default.png') }}" alt="Foto de perfil" class="user-avatar">
+            <form class="logout-form" action="{{ url_for('logout') }}" method="post">
+                <button type="submit" class="logout-btn" title="Cerrar sesión">Cerrar sesión</button>
+            </form>
         </div>
     </header>
 
@@ -64,7 +67,7 @@
                 </thead>
                 <tbody>
                     {% for cancion in canciones %}
-                    <tr class="track-row" data-audio="{{ cancion.archivo_audio }}">
+                    <tr class="track-row" data-song-id="{{ cancion.id }}" data-audio="{{ cancion.archivo_audio }}">
                         <td class="col-index">
                             <span class="track-num">{{ loop.index }}</span>
                             <button type="button" class="play-btn" title="Reproducir">
@@ -91,7 +94,8 @@
                         </td>
                         <td class="col-album">{{ cancion.album or 'Sencillo' }}</td>
                         <td class="col-save">
-                            <button type="button" class="save-btn" title="Guardar en tu biblioteca" aria-label="Guardar canción">
+                            {% set esta_guardada = cancion.id in canciones_guardadas %}
+                            <button type="button" class="save-btn {{ 'is-saved' if esta_guardada else '' }}" title="{{ 'Guardada en tu biblioteca' if esta_guardada else 'Agregar a playlist' }}" aria-label="Guardar canción">
                                 <!-- Icono "+" sin guardar -->
                                 <svg class="icon-add" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
                                     <path d="M11.999 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm-11 9c0-6.075 4.925-11 11-11s11 4.925 11 11-4.925 11-11 11-11-4.925-11-11z"></path>
@@ -114,6 +118,34 @@
         </div>
     </main>
 
+    <!-- Modal para agregar canción a playlists -->
+    <div class="playlist-modal-overlay" id="modalAgregarPlaylist">
+        <div class="playlist-modal-box">
+            <div class="playlist-modal-header">
+                <h3>Agregar a playlist</h3>
+                <button type="button" class="playlist-modal-close" id="btnCerrarAddModal" aria-label="Cerrar">&times;</button>
+            </div>
+            <p class="playlist-modal-song" id="modalSongTitle"></p>
+
+            <form id="formAgregarPlaylist">
+                <div class="playlist-checklist" id="playlistChecklist">
+                    {% for playlist in playlists %}
+                    <label class="playlist-check-item">
+                        <input type="checkbox" name="playlist_ids" value="{{ playlist.id }}">
+                        <span class="playlist-check-name">
+                            {% if playlist.nombre == "Tus Me Gusta" %}♥ {% endif %}{{ playlist.nombre }}
+                        </span>
+                    </label>
+                    {% endfor %}
+                </div>
+                <p class="playlist-modal-error" id="errorAgregarPlaylist"></p>
+                <div class="playlist-modal-footer">
+                    <button type="button" class="btn-modal-cancel" id="btnCancelarAddModal">Cancelar</button>
+                    <button type="submit" class="btn-modal-save">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
     <!-- Reproductor global oculto -->
     <audio id="global-audio" preload="none"></audio>
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>

@@ -228,6 +228,34 @@ body {
 
 
 
+/* Botón de cerrar sesión */
+.logout-form {
+    margin: 0;
+}
+
+.logout-btn {
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.logout-btn:hover,
+.logout-btn:focus-visible {
+    color: #e53131;
+    border-color: #e53131;
+}
+
+.logout-btn:active {
+    transform: scale(0.97);
+}
+
 /* ==================== CONTENEDOR Y TABLA ==================== */
 .main-container {
     flex: 1;
@@ -461,4 +489,148 @@ body {
     text-align: center;
     padding: 32px;
     color: var(--text-secondary);
+}
+
+
+
+/* ==================== MODAL AGREGAR A PLAYLIST ==================== */
+.playlist-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.75);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.playlist-modal-overlay.is-open {
+    display: flex;
+}
+
+.playlist-modal-box {
+    background-color: #242424;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 380px;
+    padding: 22px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+    border: 1px solid var(--border-subtle);
+}
+
+.playlist-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.playlist-modal-header h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.playlist-modal-close {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.playlist-modal-close:hover {
+    color: var(--text-primary);
+}
+
+.playlist-modal-song {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.playlist-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 240px;
+    overflow-y: auto;
+    margin-bottom: 12px;
+}
+
+.playlist-check-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background-color: #181818;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.playlist-check-item:hover {
+    background-color: var(--bg-surface-hover);
+}
+
+.playlist-check-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--piratefy-red);
+    cursor: pointer;
+}
+
+.playlist-check-name {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.playlist-modal-error {
+    color: var(--piratefy-red);
+    font-size: 0.85rem;
+    min-height: 18px;
+}
+
+.playlist-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.btn-modal-cancel {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+.btn-modal-cancel:hover {
+    color: var(--text-primary);
+}
+
+.btn-modal-save {
+    background-color: var(--piratefy-red);
+    color: var(--text-primary);
+    border: none;
+    border-radius: 500px;
+    padding: 8px 22px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.btn-modal-save:hover {
+    transform: scale(1.04);
+    filter: brightness(1.1);
 }
