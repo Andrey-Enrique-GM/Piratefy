@@ -3,6 +3,32 @@ document.addEventListener("DOMContentLoaded", () => {
     const trackRows = document.querySelectorAll(".track-row");
     let currentRow = null;
 
+    // Menú desplegable de usuario
+    const userMenu = document.getElementById("userMenu");
+    const userMenuBtn = document.getElementById("userMenuBtn");
+
+    if (userMenu && userMenuBtn) {
+        userMenuBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const isOpen = userMenu.classList.toggle("is-open");
+            userMenuBtn.setAttribute("aria-expanded", isOpen);
+        });
+
+        document.addEventListener("click", (e) => {
+            if (!userMenu.contains(e.target)) {
+                userMenu.classList.remove("is-open");
+                userMenuBtn.setAttribute("aria-expanded", "false");
+            }
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && userMenu.classList.contains("is-open")) {
+                userMenu.classList.remove("is-open");
+                userMenuBtn.setAttribute("aria-expanded", "false");
+            }
+        });
+    }
+
     // Elementos del modal de playlists
     const modal = document.getElementById("modalAgregarPlaylist");
     const btnCerrarModal = document.getElementById("btnCerrarAddModal");
@@ -138,12 +164,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Limpiar el estado cuando termine la canción
-    audioPlayer.addEventListener("ended", () => {
-        if (currentRow) {
-            currentRow.classList.remove("is-playing");
-            const btn = currentRow.querySelector(".play-btn");
-            if (btn) btn.title = "Reproducir";
-            currentRow = null;
-        }
-    });
+    if (audioPlayer) {
+        audioPlayer.addEventListener("ended", () => {
+            if (currentRow) {
+                currentRow.classList.remove("is-playing");
+                const btn = currentRow.querySelector(".play-btn");
+                if (btn) btn.title = "Reproducir";
+                currentRow = null;
+            }
+        });
+    }
 });
