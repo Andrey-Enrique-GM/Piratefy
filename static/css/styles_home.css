@@ -54,12 +54,17 @@ main {
 }
 
 h1 {
-    font-family: "Pirata One", "Georgia", serif;
-    font-weight: 400;
-    font-size: clamp(4rem, 14vw, 7rem);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-weight: 800;
+    font-size: clamp(3.5rem, 12vw, 6.5rem);
     line-height: 1;
-    letter-spacing: 0.02em;
+    letter-spacing: -2px;
     animation: aparecer 0.9s ease-out both;
+}
+
+h1 span {
+    color: var(--laton);
+    text-shadow: 0 0 24px rgba(229, 49, 49, 0.55);
 }
 
 p {
@@ -109,14 +114,6 @@ button:focus-visible {
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.barra-marca {
-    margin-right: auto;
-    font-family: "Pirata One", "Georgia", serif;
-    font-size: 1.8rem;
-    color: var(--espuma);
-    text-decoration: none;
-}
-
 .barra form { margin: 0; }
 
 .barra button {
@@ -139,15 +136,37 @@ button:focus-visible {
 .nav-left {
     display: flex;
     align-items: center;
-    min-width: 60px;
+    margin-right: auto;      /* empuja Registrarse e Iniciar sesión a la derecha */
 }
 
 .brand-link {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;                /* más pegado al logo */
     text-decoration: none;
     cursor: pointer;
+}
+
+.brand-text {
+    color: var(--espuma);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    transition: text-shadow 0.25s ease;
+}
+
+.brand-fy {
+    transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.brand-link:hover .brand-text {
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+}
+
+.brand-link:hover .brand-fy {
+    color: var(--laton);
+    text-shadow: 0 0 12px rgba(229, 49, 49, 0.7);
 }
 
 .brand-logo-img {
