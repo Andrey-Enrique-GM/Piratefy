@@ -10,12 +10,11 @@
 <body>
     <header class="barra">
         <div class="nav-left">
-            <a class="brand-link">
+            <a class="brand-link" href="{{ url_for('login')}}">
                 <img src="{{ url_for('static', filename='images/site/piratefy_logo.png') }}" alt="Piratefy Logo" class="brand-logo-img">
-                
+                <span class="brand-text">Pirate<Span class="brand-fy">fy</Span></Span>
             </a>
         </div>
-        <a class="barra-marca" href="{{ url_for('login') }}">Piratefy</a>
         <form action="{{ url_for('signup') }}" method="get">
             <button type="submit">Registrarse</button>
         </form>
@@ -30,7 +29,7 @@
     </svg>
 
     <main>
-        <h1>Piratefy</h1>
+        <h1>Pirate<span>fy</Span></h1>
         <p>Toda tu musica sin suscripciones ni anuncios.</p>
 
         <form action="{{ url_for('entrar') }}" method="post">
