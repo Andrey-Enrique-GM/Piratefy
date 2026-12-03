@@ -634,3 +634,94 @@ body {
     transform: scale(1.04);
     filter: brightness(1.1);
 }
+
+
+
+/* ==================== MENÚ DESPLEGABLE DE USUARIO ==================== */
+.user-menu {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.user-menu-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: transparent;
+    border: none;
+    border-radius: 500px;
+    padding: 4px 6px 4px 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.user-menu-trigger:hover,
+.user-menu.is-open .user-menu-trigger {
+    background-color: var(--bg-surface);
+}
+
+.user-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 170px;
+    background-color: #282828;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 4px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+    z-index: 150;
+}
+
+/* Puente invisible para que no se cierre al mover el ratón hacia abajo */
+.user-dropdown::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 0;
+    right: 0;
+    height: 10px;
+}
+
+/* Se abre al hacer hover o al tener la clase .is-open por clic */
+.user-menu:hover .user-dropdown,
+.user-menu.is-open .user-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.logout-form {
+    margin: 0;
+    width: 100%;
+}
+
+.dropdown-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 12px;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.dropdown-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.logout-item:hover {
+    color: var(--piratefy-red);
+}
