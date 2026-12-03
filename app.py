@@ -6,6 +6,7 @@ from persistence import get_db_connection
 from entities.usuario import Usuario
 from entities.busqueda import Busqueda
 from entities.playlist import Playlist
+from entities.playlist_cancion import PlaylistCancion
 from werkzeug.security import generate_password_hash
 
 
@@ -44,7 +45,6 @@ def crear_app():
     @app.route("/inicio")
     @login_required
     def index():
-
         conn = get_db_connection()
         try:
             with conn.cursor() as cursor:
@@ -67,7 +67,15 @@ def crear_app():
         finally:
             conn.close()
 
-        return render_template("index.html", canciones=canciones)
+        user_playlists = Playlist.get_by_user(current_user.id)
+        canciones_guardadas = PlaylistCancion.get_saved_song_ids_by_user(current_user.id)
+
+        return render_template(
+            "index.html",
+            canciones=canciones,
+            playlists=user_playlists,
+            canciones_guardadas=canciones_guardadas
+        )
   
 
     @app.route("/login")
@@ -284,6 +292,42 @@ def crear_app():
             "success": True,
             "playlist": nueva.to_dict()
         }), 201
+
+
+    @app.route("/api/canciones/<int:cancion_id>/playlists", methods=["GET"])
+    @login_required
+    def api_get_cancion_playlists(cancion_id):
+        playlist_ids = PlaylistCancion.get_playlist_ids_for_song(current_user.id, cancion_id)
+        return jsonify({
+            "success": True,
+            "playlist_ids": playlist_ids
+        }), 200
+
+
+    @app.route("/api/canciones/<int:cancion_id>/playlists", methods=["POST"])
+    @login_required
+    def api_sync_cancion_playlists(cancion_id):
+        data = request.get_json(silent=True) or {}
+        playlist_ids = data.get("playlist_ids", [])
+
+        if not isinstance(playlist_ids, list):
+            return jsonify({
+                "success": False,
+                "message": "Formato de playlists inválido."
+            }), 400
+
+        ok = PlaylistCancion.sync_song_playlists(current_user.id, cancion_id, playlist_ids)
+        if not ok:
+            return jsonify({
+                "success": False,
+                "message": "No se pudieron actualizar las playlists."
+            }), 500
+
+        return jsonify({
+            "success": True,
+            "saved": len(playlist_ids) > 0
+        }), 200
+
 
 
     return app
