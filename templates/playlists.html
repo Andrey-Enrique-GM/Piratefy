@@ -64,7 +64,7 @@
 
             <div class="playlists-grid">
                 {% for playlist in playlists %}
-                    <div class="playlist-card" data-playlist-id="{{ playlist.id }}">
+                    <div class="playlist-card" data-playlist-id="{{ playlist.id }}" onclick="window.location.href='/playlist/{{ playlist.id }}'">
                         {% if playlist.nombre == "Tus Me Gusta" %}
                             <div class="playlist-cover liked-cover">
                                 <svg viewBox="0 0 24 24" width="48" height="48" fill="currentColor">
