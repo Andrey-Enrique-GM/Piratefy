@@ -10,12 +10,11 @@
 <body>
     <header class="barra">
         <div class="nav-left">
-            <a class="brand-link" href="{{ url_for('login')}}">
+            <a class="brand-link" href="{{ url_for('home') }}">
                 <img src="{{ url_for('static', filename='images/site/piratefy_logo.png') }}" alt="Piratefy Logo" class="brand-logo-img">
                 <span class="brand-text">Pirate<Span class="brand-fy">fy</Span></Span>
             </a>
         </div>
-        <a class="barra-marca" href="{{ url_for('home') }}">Piratefy</a>
         {% if current_user.is_authenticated %}
         <form action="{{ url_for('logout') }}" method="post">
             <button type="submit">Cerrar sesión</button>
