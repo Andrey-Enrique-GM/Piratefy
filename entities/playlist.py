@@ -76,3 +76,38 @@ class Playlist:
             return None
         finally:
             conn.close()
+
+
+    @staticmethod
+    def get_by_id_and_user(playlist_id: int, usuario_id: int) -> Optional["Playlist"]:
+        conn = get_db_connection()
+        try:
+            with conn.cursor() as cursor:
+                cursor.execute(
+                    "SELECT id, nombre, usuario_id FROM playlists WHERE id = %s AND usuario_id = %s",
+                    (playlist_id, usuario_id)
+                )
+                row = cursor.fetchone()
+                return Playlist.from_row(row) if row else None
+        finally:
+            conn.close()
+
+
+    @staticmethod
+    def delete(playlist_id: int, usuario_id: int) -> bool:
+        conn = get_db_connection()
+        try:
+            with conn.cursor() as cursor:
+                # Evitar borrar la playlist por defecto "Tus Me Gusta"
+                cursor.execute(
+                    "DELETE FROM playlists WHERE id = %s AND usuario_id = %s AND nombre <> 'Tus Me Gusta'",
+                    (playlist_id, usuario_id)
+                )
+                deleted = cursor.rowcount > 0
+                conn.commit()
+                return deleted
+        except Exception as e:
+            print(f"Error al eliminar playlist: {e}")
+            return False
+        finally:
+            conn.close()

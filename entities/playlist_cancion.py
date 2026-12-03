@@ -105,3 +105,54 @@ class PlaylistCancion:
             return False
         finally:
             conn.close()
+
+
+    @staticmethod
+    def get_songs_by_playlist(playlist_id: int) -> List[dict]:
+        conn = get_db_connection()
+        try:
+            with conn.cursor() as cursor:
+                cursor.execute(
+                    """
+                    SELECT
+                        c.id,
+                        c.nombre AS titulo,
+                        c.archivo_audio,
+                        a.nombre AS artista,
+                        al.nombre AS album,
+                        al.portada_url
+                    FROM playlist_canciones pc
+                    INNER JOIN canciones c ON pc.cancion_id = c.id
+                    INNER JOIN artistas a ON c.artista_id = a.id
+                    LEFT JOIN albumes al ON c.album_id = al.id
+                    WHERE pc.playlist_id = %s
+                    ORDER BY pc.id ASC
+                    """,
+                    (playlist_id,)
+                )
+                return cursor.fetchall()
+        finally:
+            conn.close()
+
+
+    @staticmethod
+    def remove_song(usuario_id: int, playlist_id: int, cancion_id: int) -> bool:
+        conn = get_db_connection()
+        try:
+            with conn.cursor() as cursor:
+                cursor.execute(
+                    """
+                    DELETE pc FROM playlist_canciones pc
+                    INNER JOIN playlists p ON pc.playlist_id = p.id
+                    WHERE p.usuario_id = %s AND pc.playlist_id = %s AND pc.cancion_id = %s
+                    """,
+                    (usuario_id, playlist_id, cancion_id)
+                )
+                deleted = cursor.rowcount > 0
+                conn.commit()
+                return deleted
+        except Exception as e:
+            print(f"Error al quitar canción de playlist: {e}")
+            return False
+        finally:
+            conn.close()

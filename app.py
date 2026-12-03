@@ -329,6 +329,43 @@ def crear_app():
         }), 200
 
 
+    @app.route("/playlist/<int:playlist_id>")
+    @login_required
+    def playlist_detalle(playlist_id):
+        playlist = Playlist.get_by_id_and_user(playlist_id, current_user.id)
+        if not playlist:
+            return redirect(url_for("playlists"))
+
+        canciones = PlaylistCancion.get_songs_by_playlist(playlist.id)
+        return render_template("playlist_detalle.html", playlist=playlist, canciones=canciones)
+
+
+    @app.route("/api/playlists/<int:playlist_id>/canciones/<int:cancion_id>", methods=["DELETE"])
+    @login_required
+    def api_quitar_cancion_playlist(playlist_id, cancion_id):
+        ok = PlaylistCancion.remove_song(current_user.id, playlist_id, cancion_id)
+        if not ok:
+            return jsonify({
+                "success": False,
+                "message": "No se pudo quitar la canción de la playlist."
+            }), 400
+
+        return jsonify({"success": True}), 200
+
+
+    @app.route("/api/playlists/<int:playlist_id>", methods=["DELETE"])
+    @login_required
+    def api_eliminar_playlist(playlist_id):
+        ok = Playlist.delete(playlist_id, current_user.id)
+        if not ok:
+            return jsonify({
+                "success": False,
+                "message": "No se pudo eliminar esta playlist."
+            }), 400
+
+        return jsonify({"success": True}), 200
+
+
 
     return app
 
