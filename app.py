@@ -18,6 +18,7 @@ MAX_EMAIL = 150
 MIN_PASSWORD = 6
 MAX_PASSWORD = 128
 
+
 def crear_app():
     app = Flask(__name__)
     app.secret_key = os.getenv("SECRET_KEY", "dev_secret_key")
