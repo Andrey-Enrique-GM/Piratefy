@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from typing import Optional
+from typing import Optional, List
 from persistence import get_db_connection
 
 
@@ -28,8 +28,8 @@ class PlaylistCancion:
         }
 
 
-    @classmethod
-    def get_saved_song_ids_by_user(cls, usuario_id: int) -> set[int]:
+    @staticmethod
+    def get_saved_song_ids_by_user(usuario_id: int) -> set:
         conn = get_db_connection()
         try:
             with conn.cursor() as cursor:
@@ -40,7 +40,7 @@ class PlaylistCancion:
                     INNER JOIN playlists p ON pc.playlist_id = p.id
                     WHERE p.usuario_id = %s
                     """,
-                    (usuario_id,),
+                    (usuario_id,)
                 )
                 rows = cursor.fetchall()
                 return {row["cancion_id"] for row in rows}
@@ -48,8 +48,8 @@ class PlaylistCancion:
             conn.close()
 
 
-    @classmethod
-    def get_playlist_ids_for_song(cls, usuario_id: int, cancion_id: int) -> list[int]:
+    @staticmethod
+    def get_playlist_ids_for_song(usuario_id: int, cancion_id: int) -> List[int]:
         conn = get_db_connection()
         try:
             with conn.cursor() as cursor:
@@ -60,49 +60,55 @@ class PlaylistCancion:
                     INNER JOIN playlists p ON pc.playlist_id = p.id
                     WHERE p.usuario_id = %s AND pc.cancion_id = %s
                     """,
-                    (usuario_id, cancion_id),
+                    (usuario_id, cancion_id)
                 )
-                return [row["playlist_id"] for row in cursor.fetchall()]
+                rows = cursor.fetchall()
+                return [row["playlist_id"] for row in rows]
         finally:
             conn.close()
 
 
-    @classmethod
-    def sync_song_playlists(cls, usuario_id: int, cancion_id: int, playlist_ids: list[int]) -> bool:
+    @staticmethod
+    def sync_song_playlists(usuario_id: int, cancion_id: int, selected_playlist_ids: List[int]) -> bool:
         conn = get_db_connection()
         try:
             with conn.cursor() as cursor:
-                # Validar que las playlists pertenezcan al usuario
+                # Obtener todas las playlists válidas del usuario
                 cursor.execute(
                     "SELECT id FROM playlists WHERE usuario_id = %s",
-                    (usuario_id,),
+                    (usuario_id,)
                 )
                 user_playlist_ids = {row["id"] for row in cursor.fetchall()}
-                valid_ids = [pid for pid in playlist_ids if pid in user_playlist_ids]
 
+                # Filtrar solo IDs que realmente pertenecen al usuario
+                valid_selected = {int(pid) for pid in selected_playlist_ids if int(pid) in user_playlist_ids}
+
+                # Eliminar de las playlists del usuario que no estén seleccionadas
                 if user_playlist_ids:
-                    placeholders = ", ".join(["%s"] * len(user_playlist_ids))
+                    placeholders = ",".join(["%s"] * len(user_playlist_ids))
                     cursor.execute(
                         f"DELETE FROM playlist_canciones WHERE cancion_id = %s AND playlist_id IN ({placeholders})",
-                        [cancion_id, *user_playlist_ids],
+                        [cancion_id, *user_playlist_ids]
                     )
 
-                for pid in valid_ids:
+                # Insertar en las playlists seleccionadas
+                for pid in valid_selected:
                     cursor.execute(
-                        "INSERT INTO playlist_canciones (playlist_id, cancion_id) VALUES (%s, %s)",
-                        (pid, cancion_id),
+                        "INSERT IGNORE INTO playlist_canciones (playlist_id, cancion_id) VALUES (%s, %s)",
+                        (pid, cancion_id)
                     )
-            conn.commit()
-            return True
-        except Exception:
-            conn.rollback()
+
+                conn.commit()
+                return True
+        except Exception as e:
+            print(f"Error al sincronizar canción en playlists: {e}")
             return False
         finally:
             conn.close()
 
 
-    @classmethod
-    def get_songs_by_playlist(cls, playlist_id: int) -> list[dict]:
+    @staticmethod
+    def get_songs_by_playlist(playlist_id: int) -> List[dict]:
         conn = get_db_connection()
         try:
             with conn.cursor() as cursor:
@@ -122,15 +128,15 @@ class PlaylistCancion:
                     WHERE pc.playlist_id = %s
                     ORDER BY pc.id ASC
                     """,
-                    (playlist_id,),
+                    (playlist_id,)
                 )
                 return cursor.fetchall()
         finally:
             conn.close()
 
 
-    @classmethod
-    def remove_song(cls, usuario_id: int, playlist_id: int, cancion_id: int) -> bool:
+    @staticmethod
+    def remove_song(usuario_id: int, playlist_id: int, cancion_id: int) -> bool:
         conn = get_db_connection()
         try:
             with conn.cursor() as cursor:
@@ -140,13 +146,13 @@ class PlaylistCancion:
                     INNER JOIN playlists p ON pc.playlist_id = p.id
                     WHERE p.usuario_id = %s AND pc.playlist_id = %s AND pc.cancion_id = %s
                     """,
-                    (usuario_id, playlist_id, cancion_id),
+                    (usuario_id, playlist_id, cancion_id)
                 )
                 deleted = cursor.rowcount > 0
-            conn.commit()
-            return deleted
-        except Exception:
-            conn.rollback()
+                conn.commit()
+                return deleted
+        except Exception as e:
+            print(f"Error al quitar canción de playlist: {e}")
             return False
         finally:
             conn.close()

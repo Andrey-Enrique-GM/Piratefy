@@ -221,3 +221,211 @@
     transform: scale(1.04);
     filter: brightness(1.1);
 }
+
+
+
+/* ==================== DETALLE DE PLAYLIST ==================== */
+.playlist-detail-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border-subtle);
+    flex-wrap: wrap;
+}
+
+.playlist-detail-left {
+    display: flex;
+    align-items: flex-end;
+    gap: 24px;
+}
+
+.playlist-detail-cover {
+    width: 156px;
+    height: 156px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.playlist-detail-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.playlist-badge {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+}
+
+.playlist-detail-title {
+    font-size: 2.6rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.playlist-detail-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.playlist-detail-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-back-playlists {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 500px;
+    padding: 9px 18px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-back-playlists:hover {
+    background-color: var(--bg-surface-hover);
+}
+
+.btn-delete-playlist {
+    background: transparent;
+    color: var(--piratefy-red);
+    border: 1px solid var(--piratefy-red);
+    border-radius: 500px;
+    padding: 9px 18px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-delete-playlist:hover {
+    background-color: var(--piratefy-red);
+    color: var(--text-primary);
+}
+
+.remove-track-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    opacity: 0;
+    transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.track-row:hover .remove-track-btn {
+    opacity: 1;
+}
+
+.remove-track-btn:hover {
+    color: var(--piratefy-red);
+}
+
+
+
+/* ==================== MENÚ DESPLEGABLE DE USUARIO ==================== */
+.user-menu {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.user-menu-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: transparent;
+    border: none;
+    border-radius: 500px;
+    padding: 4px 6px 4px 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.user-menu-trigger:hover,
+.user-menu.is-open .user-menu-trigger {
+    background-color: var(--bg-surface);
+}
+
+.user-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 170px;
+    background-color: #282828;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 4px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+    z-index: 150;
+}
+
+/* Puente invisible para que no se cierre al mover el ratón hacia abajo */
+.user-dropdown::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 0;
+    right: 0;
+    height: 10px;
+}
+
+/* Se abre al hacer hover o al tener la clase .is-open por clic */
+.user-menu:hover .user-dropdown,
+.user-menu.is-open .user-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.logout-form {
+    margin: 0;
+    width: 100%;
+}
+
+.dropdown-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 12px;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.dropdown-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.logout-item:hover {
+    color: var(--piratefy-red);
+}
